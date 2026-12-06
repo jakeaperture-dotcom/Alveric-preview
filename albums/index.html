@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://open.spotify.com" />
   <link rel="icon" type="image/png" sizes="48x48" href="../Assets/index/alveric-favicon.png">
-  <link rel="stylesheet" href="../CSS/albums.css?v=full-size-players" />
+  <link rel="stylesheet" href="../CSS/albums.css?v=named-tracks" />
   <link rel="stylesheet" href="../CSS/footer.css">
-  <script src="../Scripts/albums.js?v=native-scroll" defer></script>
+  <script src="../Scripts/albums.js?v=named-tracks" defer></script>
 </head>
 <body class="font-display antialiased">
 
@@ -37,10 +37,10 @@
 
       <div class="flex w-full max-w-[22.5rem] flex-1 flex-col items-center justify-center gap-6 pt-8">
         <h1 id="featured-title" class="text-2xl font-medium">Music by Alveric</h1>
-        <div class="embed-card" data-player>
-          <a href="https://open.spotify.com/track/1gPqHvM4jUhG9TC8pp7EsV">Initial Conditions</a>
+        <div class="album-track" data-player>
+          <div class="embed-card"></div>
+          <a href="https://open.spotify.com/track/1gPqHvM4jUhG9TC8pp7EsV" aria-label="Listen to Initial Conditions on Spotify">Initial Conditions</a>
         </div>
-        <a href="https://open.spotify.com/track/1gPqHvM4jUhG9TC8pp7EsV" class="text-sm font-medium text-teal hover:underline">Listen on Spotify</a>
       </div>
 
       <a href="#album-1" id="scroll-cue" class="absolute bottom-8 left-6 flex flex-col items-center gap-3 text-xs hover:text-teal">
@@ -54,14 +54,17 @@
     <section id="album-1" class="album-section px-4 sm:px-6">
       <h2 class="mb-12 text-center text-xl font-medium">Chaos Theory</h2>
       <div class="mx-auto grid max-w-[78rem] grid-cols-1 justify-items-center gap-6 xl:grid-cols-3">
-        <div class="embed-card" data-player>
-          <a href="https://open.spotify.com/track/1gPqHvM4jUhG9TC8pp7EsV">Initial Conditions</a>
+        <div class="album-track" data-player>
+          <div class="embed-card"></div>
+          <a href="https://open.spotify.com/track/1gPqHvM4jUhG9TC8pp7EsV" aria-label="Listen to Initial Conditions on Spotify">Initial Conditions</a>
         </div>
-        <div class="embed-card" data-player>
-          <a href="https://open.spotify.com/track/0v0huad35PFCM5cDSCLViF">Three Body Problem</a>
+        <div class="album-track" data-player>
+          <div class="embed-card"></div>
+          <a href="https://open.spotify.com/track/0v0huad35PFCM5cDSCLViF" aria-label="Listen to Three Body Problem on Spotify">Three Body Problem</a>
         </div>
-        <div class="embed-card" data-player>
-          <a href="https://open.spotify.com/track/0AYixl0hNGbaRclos6H5Zm">Butterfly Effect</a>
+        <div class="album-track" data-player>
+          <div class="embed-card"></div>
+          <a href="https://open.spotify.com/track/0AYixl0hNGbaRclos6H5Zm" aria-label="Listen to Butterfly Effect on Spotify">Butterfly Effect</a>
         </div>
       </div>
     </section>

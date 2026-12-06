@@ -1,5 +1,6 @@
-document.querySelectorAll('[data-player]').forEach((card, index) => {
-  const track = card.querySelector('a');
+document.querySelectorAll('[data-player]').forEach((player, index) => {
+  const card = player.querySelector('.embed-card');
+  const track = player.querySelector('a');
   const embed = new URL(track.href);
   embed.pathname = '/embed' + embed.pathname;
   embed.searchParams.set('theme', '0');
