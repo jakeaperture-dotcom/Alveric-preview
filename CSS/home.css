@@ -889,6 +889,11 @@ button {
   padding-block: clamp(5.5rem, 12svh, 10rem);
 }
 
+.artist-page .home-section-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -.035em;
+}
+
 .artist-hero {
   position: relative;
   isolation: isolate;
@@ -940,7 +945,7 @@ button {
 
 .artist-hero h1 {
   margin: 0;
-  font-size: clamp(3.2rem, 10vw, 9rem);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
   font-weight: 700;
   line-height: .94;
   letter-spacing: -.065em;
@@ -963,9 +968,9 @@ button {
 }
 
 .artist-lead {
-  margin: 1rem 0 0;
+  margin: clamp(.85rem, 2vw, 1.4rem) 0 0;
   color: var(--teal);
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
 }
 
 .artist-copy > p,
@@ -973,7 +978,7 @@ button {
 .artist-story-milestones p {
   max-width: 57ch;
   color: var(--section-copy);
-  font-size: 1.05rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
   line-height: 1.65;
 }
 
@@ -984,8 +989,8 @@ button {
 .artist-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
-  margin: 2.25rem 0 0;
+  gap: 1.75rem 1rem;
+  margin: clamp(2.25rem, 4vw, 3.5rem) 0 0;
 }
 
 .artist-stats > div {
@@ -995,7 +1000,7 @@ button {
 
 .artist-stats dt {
   color: var(--section-copy);
-  font-size: .875rem;
+  font-size: .9375rem;
 }
 
 .artist-stats dd {
@@ -1018,14 +1023,14 @@ button {
   background: var(--obsidian);
 }
 
-.artist-services .home-section-title {
-  font-size: clamp(1.75rem, 3.3vw, 2.15rem);
+.artist-services .home-section-title,
+.artist-story .home-section-title {
   text-transform: uppercase;
 }
 
 .artist-disclosures {
   --service-divider: rgb(237 235 221 / .28);
-  --service-indent: 3rem;
+  --service-indent: clamp(2.25rem, 4vw, 3.5rem);
   border-bottom: 1px solid var(--service-divider);
 }
 
@@ -1035,12 +1040,12 @@ button {
 
 .artist-disclosures summary {
   display: grid;
-  grid-template-columns: var(--service-indent) minmax(0, 1fr);
-  align-items: baseline;
-  padding: 1.5rem 0;
+  grid-template-columns: var(--service-indent) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: clamp(1.25rem, 2.3vw, 1.75rem) 0;
   cursor: pointer;
   list-style: none;
-  font-size: 1.125rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.45rem);
   font-weight: 700;
 }
 
@@ -1048,17 +1053,19 @@ button {
   display: none;
 }
 
-.artist-disclosures summary span {
+.artist-disclosures summary > span {
   color: var(--section-copy);
   font-size: .875rem;
 }
 
-.artist-disclosures details[open] summary {
-  padding-bottom: .75rem;
+.artist-disclosures summary strong {
+  padding-inline-end: .75rem;
+  font-weight: inherit;
 }
 
 .artist-disclosures p {
-  margin: 0 0 1.5rem var(--service-indent);
+  margin: 0;
+  padding: 0 1rem 1.75rem var(--service-indent);
 }
 
 .artist-audience-grid {
@@ -1107,14 +1114,15 @@ button {
 
 .artist-panel h3 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.375rem, 2.1vw, 1.85rem);
   line-height: 1.15;
 }
 
 .artist-panel p {
-  max-width: 32ch;
-  margin: .65rem 0 0;
-  line-height: 1.5;
+  max-width: 34ch;
+  margin: .75rem 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+  line-height: 1.55;
 }
 
 .artist-panel button {
@@ -1125,14 +1133,9 @@ button {
   background: var(--obsidian);
 }
 
-.artist-story .home-section-title {
-  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
-  text-transform: uppercase;
-}
-
 .artist-story-milestones {
   display: grid;
-  gap: clamp(1.8rem, 4vw, 3rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1140,13 +1143,13 @@ button {
 
 .artist-story-milestones h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: clamp(1.2rem, 1.85vw, 1.5rem);
   font-weight: 700;
 }
 
 .artist-story-milestones p {
-  max-width: 30ch;
-  margin: .5rem 0 0;
+  max-width: 32ch;
+  margin: .65rem 0 0;
 }
 
 @media (min-width: 600px) {
@@ -1199,6 +1202,7 @@ button {
     position: absolute;
     inset: auto 1.2rem 1.4rem auto;
     writing-mode: vertical-rl;
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
   }
 
   .has-panels .artist-panel[data-active="false"] p {
@@ -1709,8 +1713,11 @@ button {
 
 /* FAQ */
 
+:is(.faq-section, .artist-services) {
+  --disclosure-ease: linear(0, 0.0008 10%, 0.0128 20%, 0.0648 30%, 0.2048 40%, 0.3281 45%, 0.5, 0.6719 55%, 0.7952 60%, 0.9352 70%, 0.9872 80%, 0.9992 90%, 1);
+}
+
 .faq-section {
-  --faq-ease: linear(0, 0.0008 10%, 0.0128 20%, 0.0648 30%, 0.2048 40%, 0.3281 45%, 0.5, 0.6719 55%, 0.7952 60%, 0.9352 70%, 0.9872 80%, 0.9992 90%, 1);
   --faq-top-space: clamp(5rem, 12vw, 11rem);
   padding: var(--faq-top-space) 4rem 6.25rem;
   background: var(--obsidian);
@@ -1787,7 +1794,7 @@ button {
   transform-origin: 50% 62.5%;
 }
 
-.faq-list details[open] .faq-arrow {
+:is(.faq-list, .artist-disclosures) details[open] .faq-arrow {
   transform: rotate(45deg);
 }
 
@@ -2020,22 +2027,22 @@ button {
   }
 
   .faq-arrow {
-    transition: transform 0.9s var(--faq-ease);
+    transition: transform 0.9s var(--disclosure-ease);
   }
 
-  .faq-list details[open] .faq-arrow {
+  :is(.faq-list, .artist-disclosures) details[open] .faq-arrow {
     transition-duration: 0.7s;
   }
 
   @supports (interpolate-size: allow-keywords) {
-    .faq-list details::details-content {
+    :is(.faq-list, .artist-disclosures) details::details-content {
       interpolate-size: allow-keywords;
       overflow: hidden;
       height: 0;
-      transition: height 0.9s var(--faq-ease), content-visibility 0.9s allow-discrete;
+      transition: height 0.9s var(--disclosure-ease), content-visibility 0.9s allow-discrete;
     }
 
-    .faq-list details[open]::details-content {
+    :is(.faq-list, .artist-disclosures) details[open]::details-content {
       height: auto;
     }
   }
