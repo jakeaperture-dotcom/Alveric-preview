@@ -883,6 +883,86 @@ button {
   border-radius: 1rem;
 }
 
+.artist-intro {
+  padding-top: clamp(1.5rem, 5vw, 4rem);
+}
+
+.artist-intro-grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-top: clamp(2rem, 6vw, 6rem);
+}
+
+.artist-kicker {
+  margin-bottom: .75rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.artist-intro .home-section-title {
+  font-size: clamp(3.25rem, 8vw, 6.25rem);
+}
+
+.artist-intro .section-intro > p {
+  max-width: 48ch;
+}
+
+.artist-intro .section-link-filled {
+  margin-top: 1rem;
+}
+
+.artist-profile {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.home-section.artist-process {
+  min-block-size: auto;
+}
+
+.artist-steps {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: clamp(2.25rem, 5vw, 4rem) 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.artist-steps li {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: 1rem;
+  background: var(--action-surface);
+}
+
+.artist-steps h3 {
+  margin: 0 0 .6rem;
+  font-size: 1.35rem;
+}
+
+.artist-steps p {
+  margin: 0;
+  color: var(--section-copy);
+}
+
+.artist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .artist-intro-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  }
+
+  .artist-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Pricing / rates */
 
 .bundle-list,
