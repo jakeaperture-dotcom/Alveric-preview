@@ -889,6 +889,16 @@ button {
   padding-block: clamp(5.5rem, 12svh, 10rem);
 }
 
+.artist-bio,
+.artist-story {
+  background: var(--slate-green);
+}
+
+.artist-services,
+.artist-audience {
+  background: var(--obsidian);
+}
+
 .artist-page .home-section-title {
   font-size: clamp(2.5rem, 5vw, 4rem);
   letter-spacing: -.035em;
@@ -1019,10 +1029,6 @@ button {
   margin-top: 2rem;
 }
 
-.artist-services {
-  background: var(--obsidian);
-}
-
 .artist-services .home-section-title,
 .artist-story .home-section-title {
   text-transform: uppercase;
@@ -1127,10 +1133,6 @@ button {
 
 .artist-panel button {
   display: none;
-}
-
-.artist-story {
-  background: var(--obsidian);
 }
 
 .artist-story-milestones {
