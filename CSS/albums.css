@@ -373,20 +373,6 @@ video {
   width: 100%;
 }
 
-@media (max-width: 1279px) {
-  #album-1 > .embed-card {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(85%, 25rem);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-
-  #album-1 .embed-card > * {
-    scroll-snap-align: start;
-  }
-}
-
 .embed-card:empty {
   display: none;
 }
@@ -476,6 +462,10 @@ video {
 
 .grid {
   display: grid;
+}
+
+.hidden {
+  display: none;
 }
 
 .h-14 {
@@ -683,18 +673,29 @@ main > section {
   width: 100%;
 }
 
-@media (max-width: 1279px) {
-  #album-1 > .grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(85%, 25rem);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
+.track-picker:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 auto 1.25rem;
+}
 
-  #album-1 .grid > * {
-    scroll-snap-align: start;
-  }
+.track-picker button {
+  min-height: 2.75rem;
+  padding: .5rem .9rem;
+  border: 1px solid #5A9367;
+  border-radius: .6rem;
+}
+
+.track-picker button:is(:hover, :focus-visible) {
+  border-color: #4ADBC8;
+}
+
+.track-picker button[aria-pressed='true'] {
+  border-color: #4ADBC8;
+  background: #4ADBC8;
+  color: var(--obsidian);
 }
 
 .album-track {
