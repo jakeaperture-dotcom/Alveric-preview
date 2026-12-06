@@ -964,7 +964,7 @@ button {
 
 .artist-copy > p,
 .artist-disclosures p,
-.artist-audience-grid p {
+.artist-story-milestones p {
   max-width: 57ch;
   color: var(--section-copy);
   font-size: 1.05rem;
@@ -973,10 +973,6 @@ button {
 
 .artist-copy > p {
   margin: 0;
-}
-
-.artist-story .artist-copy > p {
-  margin-top: 1.4rem;
 }
 
 .artist-stats {
@@ -1061,34 +1057,93 @@ button {
   margin-top: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
-.artist-audience-grid article {
-  padding: clamp(1.4rem, 3vw, 2.6rem);
-  border-radius: 1rem;
-  background: var(--action-surface);
-}
-
-.artist-audience-grid article:nth-child(2) {
+.artist-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-width: 0;
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: .7rem;
   background: var(--slate-green);
+  color: var(--bone);
 }
 
-.artist-audience-grid h3 {
+.artist-panel::after,
+.artist-panel img,
+.artist-panel button {
+  position: absolute;
+  inset: 0;
+}
+
+.artist-panel img {
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.artist-panel::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(to bottom, transparent 20%, rgb(22 22 22 / .78) 70%, var(--obsidian));
+}
+
+.artist-panel-copy {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.artist-panel h3 {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.15;
 }
 
-.artist-audience-grid p {
-  margin: .75rem 0 0;
+.artist-panel p {
+  max-width: 32ch;
+  margin: .65rem 0 0;
+  line-height: 1.5;
+}
+
+.artist-panel button {
+  display: none;
 }
 
 .artist-story {
-  background: var(--tools-background);
+  background: var(--obsidian);
 }
 
-.artist-story img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 1rem;
+.artist-story .home-section-title {
+  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+  text-transform: uppercase;
+}
+
+.artist-story-milestones {
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artist-story-milestones h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.artist-story-milestones p {
+  max-width: 30ch;
+  margin: .5rem 0 0;
+}
+
+@media (min-width: 600px) {
+  .artist-audience-grid,
+  .artist-story-milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 760px) {
@@ -1096,13 +1151,58 @@ button {
     grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
   }
 
-  .artist-audience-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .artist-story-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
+    align-items: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .artist-audience-grid.has-panels {
+    display: flex;
+    gap: .75rem;
+  }
+
+  .has-panels .artist-panel {
+    flex: 1;
+    min-height: clamp(22rem, 41vw, 29rem);
+  }
+
+  .has-panels .artist-panel[data-active="true"] {
+    flex: 2.65;
+  }
+
+  .has-panels .artist-panel[data-active="false"]::after {
+    background: linear-gradient(to left, rgb(22 22 22 / .85), rgb(22 22 22 / .14) 72%);
+  }
+
+  .has-panels .artist-panel[data-active="false"] h3 {
+    position: absolute;
+    inset: auto 1.2rem 1.4rem auto;
+    writing-mode: vertical-rl;
+  }
+
+  .has-panels .artist-panel[data-active="false"] p {
+    visibility: hidden;
+  }
+
+  .has-panels .artist-panel button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .has-panels .artist-panel button:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: -4px;
+    border-radius: inherit;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .has-panels .artist-panel {
+    transition: flex-grow 500ms cubic-bezier(.25, .8, .25, 1);
   }
 }
 

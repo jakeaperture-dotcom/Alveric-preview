@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Alveric’s profile artwork with a glowing letter A among teal crystal peaks">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="48x48" href="../Assets/index/alveric-favicon.png">
-  <link rel="stylesheet" href="../CSS/home.css?v=artist-about">
+  <link rel="stylesheet" href="../CSS/home.css?v=audience-panels">
   <link rel="stylesheet" href="../CSS/footer.css">
 </head>
 <body>
@@ -81,17 +81,37 @@
       <div class="home-section-inner">
         <h2 class="home-section-title" id="audience-title">Who it’s for</h2>
         <div class="artist-audience-grid">
-          <article>
-            <h3>Game developers</h3>
-            <p>Give each area its own sound, or build a consistent set of cues for menus, movement, and encounters.</p>
+          <article class="artist-panel" data-panel data-active="true">
+            <img src="../Assets/about/audience-developers.webp" width="840" height="560" loading="lazy" decoding="async" alt="">
+            <div class="artist-panel-copy">
+              <h3 id="audience-developers">Game developers</h3>
+              <p>Give each area its own sound, from menu cues to the music players hear when they enter a new world.</p>
+            </div>
+            <button type="button" aria-labelledby="audience-developers" aria-pressed="true"></button>
           </article>
-          <article>
-            <h3>Story creators</h3>
-            <p>Use an original theme or sound cue to set the tone for a character, scene, or transition.</p>
+          <article class="artist-panel" data-panel data-active="false">
+            <img src="../Assets/about/audience-studios.webp" width="840" height="560" loading="lazy" decoding="async" alt="">
+            <div class="artist-panel-copy">
+              <h3 id="audience-studios">Game studios</h3>
+              <p>Build a soundtrack and a consistent set of sound effects for movement, combat, and the interfaces that connect them.</p>
+            </div>
+            <button type="button" aria-labelledby="audience-studios" aria-pressed="false"></button>
           </article>
-          <article>
-            <h3>Digital projects</h3>
-            <p>Commission a short theme, audio logo, or set of sounds tailored to an interactive experience.</p>
+          <article class="artist-panel" data-panel data-active="false">
+            <img src="../Assets/about/audience-stories.webp" width="840" height="560" loading="lazy" decoding="async" alt="">
+            <div class="artist-panel-copy">
+              <h3 id="audience-stories">Story creators</h3>
+              <p>Set the tone for a character, scene, or transition with an original theme or a carefully placed sound cue.</p>
+            </div>
+            <button type="button" aria-labelledby="audience-stories" aria-pressed="false"></button>
+          </article>
+          <article class="artist-panel" data-panel data-active="false">
+            <img src="../Assets/about/audience-digital.webp" width="840" height="560" loading="lazy" decoding="async" alt="">
+            <div class="artist-panel-copy">
+              <h3 id="audience-digital">Digital experiences</h3>
+              <p>Commission a short theme, audio logo, or set of sounds tailored to an interactive experience.</p>
+            </div>
+            <button type="button" aria-labelledby="audience-digital" aria-pressed="false"></button>
           </article>
         </div>
       </div>
@@ -99,16 +119,25 @@
 
     <section class="home-section artist-story" aria-labelledby="story-title">
       <div class="home-section-inner artist-story-grid">
-        <img src="../Assets/about/composer-workspace.webp" width="1200" height="800" loading="lazy" decoding="async"
-          alt="Illustration of a keyboard, microphone, and teal crystal on a composer’s desk">
-        <div class="artist-copy">
-          <h2 class="home-section-title" id="story-title">From music to sound design</h2>
-          <p>Composing came first. Sound design gave me another way to shape how a game feels, from its atmosphere to the small sounds that make an interaction clear. I used to release work under the name Birbhouse. Today I bring both sides of that work together as Alveric.</p>
-          <div class="artist-actions">
-            <a class="section-link section-link-filled" href="mailto:borfmusicgroup@gmail.com?subject=Alveric%20commission%20inquiry">Tell me about your project <span class="icon icon-next" aria-hidden="true"></span></a>
-            <a class="section-link" href="../#pricing">See pricing <span class="icon icon-next" aria-hidden="true"></span></a>
-          </div>
-        </div>
+        <h2 class="home-section-title" id="story-title">My story</h2>
+        <ol class="artist-story-milestones">
+          <li>
+            <h3>6 years ago</h3>
+            <p>I started composing music for games, chasing tracks that change how a place feels.</p>
+          </li>
+          <li>
+            <h3>3 years ago</h3>
+            <p>I added sound design. I record real sounds and layer them, so effects feel physical.</p>
+          </li>
+          <li>
+            <h3>Birbhouse to Alveric</h3>
+            <p>I took on a new name to cover both music and sound design.</p>
+          </li>
+          <li>
+            <h3>Today</h3>
+            <p>More than 500 clients and 900 projects later, every commission still starts with a conversation about how your game should feel.</p>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
@@ -171,5 +200,6 @@
       </div>
     </div>
   </footer>
+  <script src="../Scripts/about.js" defer></script>
 </body>
 </html>
