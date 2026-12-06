@@ -886,7 +886,7 @@ button {
 /* Full About page */
 
 .artist-page .home-section {
-  min-block-size: auto;
+  padding-block: clamp(5.5rem, 12svh, 10rem);
 }
 
 .artist-hero {
@@ -913,6 +913,12 @@ button {
   z-index: -2;
   -o-object-fit: cover;
      object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .artist-hero {
+    min-height: 100svh;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1009,27 +1015,32 @@ button {
 }
 
 .artist-services {
-  background: var(--tools-background);
-}
-
-.artist-disclosures {
-  display: grid;
-  gap: .6rem;
-}
-
-.artist-disclosures details {
-  border-radius: .8rem;
   background: var(--obsidian);
 }
 
+.artist-services .home-section-title {
+  font-size: clamp(1.75rem, 3.3vw, 2.15rem);
+  text-transform: uppercase;
+}
+
+.artist-disclosures {
+  --service-divider: rgb(237 235 221 / .28);
+  --service-indent: 3rem;
+  border-bottom: 1px solid var(--service-divider);
+}
+
+.artist-disclosures details {
+  border-top: 1px solid var(--service-divider);
+}
+
 .artist-disclosures summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: var(--service-indent) minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1.5rem 0;
   cursor: pointer;
   list-style: none;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
@@ -1037,18 +1048,17 @@ button {
   display: none;
 }
 
-.artist-disclosures summary::after {
-  content: "+";
-  color: var(--teal);
+.artist-disclosures summary span {
+  color: var(--section-copy);
+  font-size: .875rem;
 }
 
-.artist-disclosures details[open] summary::after {
-  content: "−";
+.artist-disclosures details[open] summary {
+  padding-bottom: .75rem;
 }
 
 .artist-disclosures p {
-  margin: 0;
-  padding: 0 1.2rem 1.2rem;
+  margin: 0 0 1.5rem var(--service-indent);
 }
 
 .artist-audience-grid {
@@ -1151,6 +1161,15 @@ button {
     grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
   }
 
+  .artist-services .artist-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .artist-services .home-section-title {
+    margin-top: 1.5rem;
+  }
+
   .artist-story-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -1189,14 +1208,21 @@ button {
   .has-panels .artist-panel button {
     display: block;
     width: 100%;
+    border: 0;
     background: transparent;
+    box-shadow: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .has-panels .artist-panel button:focus-visible {
-    outline: 2px solid var(--teal);
-    outline-offset: -4px;
-    border-radius: inherit;
+    outline: none;
+  }
+
+  .has-panels .artist-panel:has(button:focus-visible) h3 {
+    -webkit-text-decoration: underline .12em var(--teal);
+            text-decoration: underline .12em var(--teal);
+    text-underline-offset: .2em;
   }
 }
 
