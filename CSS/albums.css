@@ -369,10 +369,6 @@ video {
   border-radius: 2rem;
 }
 
-.album-section > .embed-card {
-  width: 100%;
-}
-
 .embed-card:empty {
   display: none;
 }
@@ -443,11 +439,6 @@ video {
   left: 1.5rem;
 }
 
-.mx-auto {
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .mb-12 {
   margin-bottom: 3rem;
 }
@@ -458,14 +449,6 @@ video {
 
 .flex {
   display: flex;
-}
-
-.grid {
-  display: grid;
-}
-
-.hidden {
-  display: none;
 }
 
 .h-14 {
@@ -492,10 +475,6 @@ video {
   max-width: 22.5rem;
 }
 
-.max-w-\[78rem\] {
-  max-width: 78rem;
-}
-
 .max-w-full {
   max-width: 100%;
 }
@@ -507,10 +486,6 @@ video {
 .rotate-180 {
   --tw-rotate: 180deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.grid-cols-1 {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
 }
 
 .flex-col {
@@ -527,10 +502,6 @@ video {
 
 .justify-center {
   justify-content: center;
-}
-
-.justify-items-center {
-  justify-items: center;
 }
 
 .gap-3 {
@@ -669,33 +640,19 @@ main > section {
   justify-content: center;
 }
 
-.album-section > .grid {
-  width: 100%;
-}
-
-.track-picker:not([hidden]) {
+.album-tracks {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .5rem;
-  margin: 0 auto 1.25rem;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
 }
 
-.track-picker button {
-  min-height: 2.75rem;
-  padding: .5rem .9rem;
-  border: 1px solid #5A9367;
-  border-radius: .6rem;
-}
-
-.track-picker button:is(:hover, :focus-visible) {
-  border-color: #4ADBC8;
-}
-
-.track-picker button[aria-pressed='true'] {
-  border-color: #4ADBC8;
-  background: #4ADBC8;
-  color: var(--obsidian);
+.album-tracks > .album-track {
+  flex: 1 1 21rem;
+  min-width: 0;
 }
 
 .album-track {
@@ -796,11 +753,5 @@ main > section {
   .sm\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .xl\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
