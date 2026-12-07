@@ -839,7 +839,9 @@ button {
 
 /* About */
 
-.about-section {
+.about-section,
+.artist-bio,
+.artist-story {
   background: rgb(28.56, 30.48, 27.92);
 }
 
@@ -889,14 +891,39 @@ button {
   padding-block: clamp(5.5rem, 12svh, 10rem);
 }
 
-.artist-bio,
-.artist-story {
-  background: var(--slate-green);
-}
-
 .artist-services,
 .artist-audience {
   background: var(--obsidian);
+}
+
+:is(.artist-bio, .artist-audience, .artist-story) > .home-section-inner {
+  position: relative;
+  isolation: isolate;
+}
+
+.artist-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translateY(-62%);
+  color: rgb(237 235 221 / .14);
+  font-size: min(14.5vw, 25svh, 15rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.artist-backdrop-center {
+  inset-inline-start: 50%;
+  transform: translate(-50%, -62%);
+}
+
+.artist-backdrop-end {
+  inset-inline: auto 0;
 }
 
 .artist-page .home-section-title {
@@ -928,6 +955,12 @@ button {
   z-index: -2;
   -o-object-fit: cover;
      object-fit: cover;
+}
+
+.artist-back-link {
+  position: absolute;
+  inset-block-start: clamp(1.25rem, 4vw, 2.75rem);
+  inset-inline-start: var(--edge);
 }
 
 @media (min-width: 900px) {
