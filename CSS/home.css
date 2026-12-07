@@ -896,6 +896,11 @@ button {
   background: var(--obsidian);
 }
 
+.artist-audience,
+.artist-story {
+  overflow-x: clip;
+}
+
 :is(.artist-bio, .artist-audience, .artist-story) > .home-section-inner {
   position: relative;
   isolation: isolate;
@@ -922,8 +927,14 @@ button {
   transform: translate(-50%, -62%);
 }
 
+.artist-backdrop-start {
+  inset-inline-start: calc(50% - 50vw);
+  transform: translate(-7.5%, -62%);
+}
+
 .artist-backdrop-end {
-  inset-inline: auto 0;
+  inset-inline: auto calc(50% - 50vw);
+  transform: translate(7.5%, -62%);
 }
 
 .artist-page .home-section-title {
